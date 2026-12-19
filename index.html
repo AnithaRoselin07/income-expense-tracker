@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f4">
+  <meta name="description" content="A simple, private income and expense tracker that saves transactions in your browser.">
+  <title>Pocket Ledger — Income &amp; Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Pocket Ledger home"><span class="brand-mark" aria-hidden="true">P</span><span>Pocket<span class="brand-light">Ledger</span></span></a>
+      <div class="top-actions">
+        <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span> Your data stays on this device</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme"><span id="theme-icon" aria-hidden="true">◐</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div><p class="eyebrow">YOUR MONEY, IN GOOD ORDER</p><h1 id="page-title">A clearer picture<br>of <span>your money.</span></h1><p class="hero-copy">Keep track of what comes in and what goes out. No spreadsheets, no fuss.</p></div>
+        <div class="hero-date"><span class="date-icon" aria-hidden="true">▦</span><span id="today-label"></span></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Financial summary">
+        <article class="summary-card balance-card"><div class="card-top"><span class="card-label">Total balance</span><span class="card-icon balance-icon" aria-hidden="true">↗</span></div><p class="card-value" id="balance-total">$0.00</p><p class="card-foot" id="balance-note">Your finances at a glance</p></article>
+        <article class="summary-card"><div class="card-top"><span class="card-label">Income</span><span class="card-icon income-icon" aria-hidden="true">↓</span></div><p class="card-value" id="income-total">$0.00</p><p class="card-foot">Money received</p></article>
+        <article class="summary-card"><div class="card-top"><span class="card-label">Expenses</span><span class="card-icon expense-icon" aria-hidden="true">↑</span></div><p class="card-value" id="expense-total">$0.00</p><p class="card-foot">Money spent</p></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <div class="panel-heading"><div><p class="eyebrow">MAKE A NOTE</p><h2 id="form-heading">Add transaction</h2></div><span class="heading-mark" aria-hidden="true">＋</span></div>
+          <form id="transaction-form" novalidate>
+            <input type="hidden" id="transaction-id">
+            <div class="field"><label for="description">Description</label><input id="description" name="description" type="text" placeholder="e.g. Monthly salary" maxlength="80" autocomplete="off" required><span class="field-error" id="description-error"></span></div>
+            <div class="field-row"><div class="field"><label for="amount">Amount</label><div class="amount-input"><span aria-hidden="true">$</span><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal" required></div><span class="field-error" id="amount-error"></span></div><div class="field"><label for="type">Type</label><select id="type" name="type" required><option value="expense">Expense</option><option value="income">Income</option></select></div></div>
+            <div class="field-row"><div class="field"><label for="category">Category</label><select id="category" name="category" required><option value="Food & Dining">Food &amp; Dining</option><option value="Transport">Transport</option><option value="Shopping">Shopping</option><option value="Bills & Utilities">Bills &amp; Utilities</option><option value="Health">Health</option><option value="Entertainment">Entertainment</option><option value="Salary">Salary</option><option value="Freelance">Freelance</option><option value="Other">Other</option></select></div><div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required><span class="field-error" id="date-error"></span></div></div>
+            <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
+            <button class="primary-button" id="submit-button" type="submit"><span aria-hidden="true">＋</span> Add transaction</button>
+            <button class="cancel-button hidden" id="cancel-edit" type="button">Cancel editing</button>
+          </form>
+          <div class="currency-box"><div class="currency-heading"><span class="currency-symbol" aria-hidden="true">⇄</span><div><h3>Quick conversion</h3><p>See your balance in another currency</p></div></div><div class="currency-controls"><label class="visually-hidden" for="currency-select">Convert balance to</label><select id="currency-select"><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="INR">INR · Indian rupee</option><option value="JPY">JPY · Japanese yen</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option></select><button class="text-button" id="convert-button" type="button">Convert</button></div><p class="conversion-result" id="conversion-result" aria-live="polite">Rates are fetched when you request a conversion.</p></div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel transactions-panel" aria-labelledby="transactions-heading"><div class="panel-heading transaction-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2 id="transactions-heading">Transactions <span class="count-pill" id="transaction-count">0</span></h2></div><button class="outline-button" id="export-button" type="button" title="Download transactions as CSV">⇩ <span>Export CSV</span></button></div>
+            <div class="filter-bar"><label class="visually-hidden" for="search-input">Search transactions</label><input id="search-input" type="search" placeholder="⌕  Search transactions…"><label class="visually-hidden" for="filter-type">Filter transaction type</label><select id="filter-type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+            <div class="transaction-list" id="transaction-list" aria-live="polite"></div>
+          </section>
+          <section class="panel category-panel" aria-labelledby="category-heading"><div class="panel-heading compact-heading"><div><p class="eyebrow">WHERE IT GOES</p><h2 id="category-heading">Spending by category</h2></div><span class="heading-mark chart-mark" aria-hidden="true">▥</span></div><div id="category-chart" class="category-chart"><p class="chart-empty">Your spending breakdown will appear here.</p></div></section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer"><span>Made for a little more peace of mind.</span><span>Private by design · Saved in this browser</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-title"><form method="dialog"><p class="eyebrow">JUST CHECKING</p><h2 id="delete-title">Delete this transaction?</h2><p>This action can’t be undone.</p><div class="dialog-actions"><button class="outline-button" value="cancel">Keep it</button><button class="danger-button" id="confirm-delete" value="confirm">Delete</button></div></form></dialog>
+</body>
+</html>
